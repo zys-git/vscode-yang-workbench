@@ -7,7 +7,7 @@
 
 ## 安装
 
-- **扩展市场**：在 VS Code「扩展」视图搜索 `YANG Workbench — NETCONF` 并安装（发布者 `yang-workbench`）。
+- **扩展市场**：在 VS Code「扩展」视图搜索 `YANG Workbench — NETCONF` 并安装（发布者 `zys-x`）。
 - **离线 VSIX**：从 [Releases](https://github.com/zys-git/vscode-yang-workbench/releases) 下载 `yang-workbench-<version>.vsix`，在「扩展」视图选择 `... → 从 VSIX 安装…`。
 
 要求 VS Code `^1.101.0`。设备凭据仅保存在 VS Code `SecretStorage`，不会写入任何普通配置文件或日志。
@@ -64,7 +64,7 @@ docker compose up -d --build
 
 版本与变更记录在 [CHANGELOG.md](CHANGELOG.md)。打 tag `v<version>` 后，GitHub Actions 会校验版本号一致性、构建打包、创建 Release，并通过 **Marketplace Trusted Publishing（OIDC）** 发布到 VS Code 扩展市场，无需 Azure DevOps 组织或 PAT（全局 PAT 已于 2027-01-27 退役）。
 
-首次发布前需在 [Marketplace 发布者管理页](https://marketplace.visualstudio.com/manage) 创建 publisher `yang-workbench`，并在该 publisher 的 **Trusted Publishing** 中创建 policy：`Repository owner = zys-git`、`Repository = vscode-yang-workbench`、`Workflow = release.yml`。也可在该页面直接手动上传 `release/yang-workbench-<version>.vsix` 完成首次发布。
+首次发布前需在 [Marketplace 发布者管理页](https://marketplace.visualstudio.com/manage) 创建 publisher `zys-x`，并在该 publisher 的 **Trusted Publishing** 中创建 policy：`Repository owner = zys-git`、`Repository = vscode-yang-workbench`、`Workflow = release.yml`。也可在该页面直接手动上传 `release/yang-workbench-<version>.vsix` 完成首次发布。
 
 ## 许可
 

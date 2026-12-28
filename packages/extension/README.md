@@ -6,7 +6,7 @@
 
 ## 安装
 
-- **从扩展市场安装**：在 VS Code「扩展」视图（`Ctrl+Shift+X`）搜索 `YANG Workbench — NETCONF` 或 `yang-workbench.yang-workbench`，点击「安装」。
+- **从扩展市场安装**：在 VS Code「扩展」视图（`Ctrl+Shift+X`）搜索 `YANG Workbench — NETCONF` 或 `zys-x.yang-workbench`，点击「安装」。
 - **离线 VSIX 安装**：从 [GitHub Releases](https://github.com/zys-git/vscode-yang-workbench/releases) 下载 `yang-workbench-<版本>.vsix`，点击扩展视图右上角 `...` →「从 VSIX 安装…」，选择文件后重新加载窗口。
 
 要求：VS Code `^1.101.0`。

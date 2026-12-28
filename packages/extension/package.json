@@ -3,7 +3,7 @@
   "displayName": "YANG Workbench — NETCONF",
   "description": "VS Code 内的 YANG 驱动 NETCONF 配置编辑器（当前仅支持 NETCONF）：设备连接、模型浏览与导入、文本/XML 与可视化配置树双向联动、变更对比、下发与响应查看",
   "version": "0.1.0",
-  "publisher": "yang-workbench",
+  "publisher": "zys-x",
   "license": "MIT",
   "icon": "media/icon.png",
   "repository": {
