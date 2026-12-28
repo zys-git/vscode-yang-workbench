@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -38,10 +39,5 @@ jobs:
           gh release create "v$VERSION" "release/yang-workbench-$VERSION.vsix" \
             --title "YANG Workbench v$VERSION" --generate-notes || \
             gh release upload "v$VERSION" "release/yang-workbench-$VERSION.vsix" --clobber
-      - name: Publish to VS Code Marketplace
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: |
-          VERSION="$(node -p "require('./packages/extension/package.json').version")"
-          pnpm --dir packages/extension exec vsce publish \
-            --packagePath "../../release/yang-workbench-$VERSION.vsix" --no-dependencies
+      - name: Publish to VS Code Marketplace (Trusted Publishing / OIDC)
+        run: pnpm --dir packages/extension exec vsce publish --oidc --no-dependencies

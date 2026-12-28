@@ -62,7 +62,9 @@ docker compose up -d --build
 
 ## 发布
 
-版本与变更记录在 [CHANGELOG.md](CHANGELOG.md)。打 tag `v<version>` 后，GitHub Actions 会校验版本号一致性、构建打包、创建 Release 并使用仓库 Secret `VSCE_PAT` 发布到 VS Code 扩展市场；也可手动触发 workflow。
+版本与变更记录在 [CHANGELOG.md](CHANGELOG.md)。打 tag `v<version>` 后，GitHub Actions 会校验版本号一致性、构建打包、创建 Release，并通过 **Marketplace Trusted Publishing（OIDC）** 发布到 VS Code 扩展市场，无需 Azure DevOps 组织或 PAT（全局 PAT 已于 2027-01-27 退役）。
+
+首次发布前需在 [Marketplace 发布者管理页](https://marketplace.visualstudio.com/manage) 创建 publisher `yang-workbench`，并在该 publisher 的 **Trusted Publishing** 中创建 policy：`Repository owner = zys-git`、`Repository = vscode-yang-workbench`、`Workflow = release.yml`。也可在该页面直接手动上传 `release/yang-workbench-<version>.vsix` 完成首次发布。
 
 ## 许可
 
