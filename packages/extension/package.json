@@ -1,0 +1,389 @@
+{
+  "name": "yang-workbench",
+  "displayName": "YANG Workbench — NETCONF",
+  "description": "VS Code 内的 YANG 驱动 NETCONF 配置编辑器（当前仅支持 NETCONF）：设备连接、模型浏览与导入、文本/XML 与可视化配置树双向联动、变更对比、下发与响应查看",
+  "version": "0.1.0",
+  "publisher": "yang-workbench",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zys-git/vscode-yang-workbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zys-git/vscode-yang-workbench/issues"
+  },
+  "homepage": "https://github.com/zys-git/vscode-yang-workbench#readme",
+  "galleryBanner": {
+    "color": "#0E639C",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "categories": [
+    "Network",
+    "Other"
+  ],
+  "keywords": [
+    "NETCONF",
+    "YANG",
+    "OpenConfig",
+    "配置编辑器"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onView:yangWorkbench.devices",
+    "onView:yangWorkbench.schemas",
+    "onView:yangWorkbench.history",
+    "onView:yangWorkbench.panel",
+    "onWebviewPanel:yangWorkbench.contentEditor",
+    "onWebviewPanel:yangWorkbench.response",
+    "onWebviewPanel:yangWorkbench.capabilities"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "yangWorkbench-container",
+          "title": "YANG Workbench",
+          "icon": "media/icon.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "yangWorkbench-panel-container",
+          "title": "YANG Workbench",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "yangWorkbench-container": [
+        {
+          "id": "yangWorkbench.devices",
+          "name": "设备"
+        },
+        {
+          "id": "yangWorkbench.schemas",
+          "name": "YANG 模型"
+        },
+        {
+          "id": "yangWorkbench.history",
+          "name": "操作记录",
+          "type": "webview"
+        }
+      ],
+      "yangWorkbench-panel-container": [
+        {
+          "id": "yangWorkbench.panel",
+          "name": "YANG Workbench",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "yangWorkbench.newDevice",
+        "title": "新建设备",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.connect",
+        "title": "建链",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.disconnect",
+        "title": "断开连接",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.editDevice",
+        "title": "编辑设备",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.deleteDevice",
+        "title": "删除设备",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.openEditor",
+        "title": "打开配置视图",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.read",
+        "title": "读取配置",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.validate",
+        "title": "校验配置",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.showDiff",
+        "title": "查看变更",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.commit",
+        "title": "下发配置",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.importYang",
+        "title": "导入本地 YANG",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.bindModelDir",
+        "title": "绑定模型目录",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.openResponse",
+        "title": "打开响应视图",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.saveDraft",
+        "title": "保存草稿",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.switchPane",
+        "title": "切换配置页 / 响应页",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.clearModelCache",
+        "title": "清理模型缓存",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.refreshDevices",
+        "title": "刷新设备",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.openCapabilities",
+        "title": "打开 Capabilities",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.clearHistory",
+        "title": "清空操作记录",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.setDeviceOverride",
+        "title": "设为设备级覆盖 (OVERRIDE)",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.clearDeviceOverride",
+        "title": "清除设备级覆盖",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.viewYangSource",
+        "title": "查看 YANG 源码",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.removeManualSource",
+        "title": "移除导入模型",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.rescanModelDir",
+        "title": "重新扫描模型目录",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.openLogs",
+        "title": "打开日志面板",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.openLogFile",
+        "title": "打开日志文件",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.toggleLinkDown",
+        "title": "断链",
+        "category": "YANG Workbench"
+      },
+      {
+        "command": "yangWorkbench.focusPanel",
+        "title": "聚焦 YANG Workbench 面板",
+        "category": "YANG Workbench"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "yangWorkbench.switchPane",
+        "key": "ctrl+alt+r",
+        "when": "yangWorkbench.active"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "yangWorkbench.newDevice",
+          "when": "view == yangWorkbench.devices",
+          "group": "navigation"
+        },
+        {
+          "command": "yangWorkbench.refreshDevices",
+          "when": "view == yangWorkbench.devices",
+          "group": "navigation"
+        },
+        {
+          "command": "yangWorkbench.importYang",
+          "when": "view == yangWorkbench.schemas",
+          "group": "navigation"
+        },
+        {
+          "command": "yangWorkbench.bindModelDir",
+          "when": "view == yangWorkbench.schemas",
+          "group": "navigation"
+        },
+        {
+          "command": "yangWorkbench.clearModelCache",
+          "when": "view == yangWorkbench.schemas",
+          "group": "navigation@2"
+        },
+        {
+          "command": "yangWorkbench.clearHistory",
+          "when": "view == yangWorkbench.history",
+          "group": "navigation"
+        },
+        {
+          "command": "yangWorkbench.openLogs",
+          "when": "view == yangWorkbench.devices",
+          "group": "navigation@2"
+        },
+        {
+          "command": "yangWorkbench.openLogFile",
+          "when": "view == yangWorkbench.devices",
+          "group": "navigation@3"
+        },
+        {
+          "command": "yangWorkbench.focusPanel",
+          "when": "view == yangWorkbench.devices",
+          "group": "navigation@4"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "yangWorkbench.connect",
+          "when": "view == yangWorkbench.devices && viewItem == device",
+          "group": "inline",
+          "icon": "$(plug)"
+        },
+        {
+          "command": "yangWorkbench.toggleLinkDown",
+          "when": "view == yangWorkbench.devices && viewItem == device",
+          "group": "inline@2",
+          "icon": "$(circle-slash)"
+        },
+        {
+          "command": "yangWorkbench.disconnect",
+          "when": "view == yangWorkbench.devices && viewItem == device"
+        },
+        {
+          "command": "yangWorkbench.editDevice",
+          "when": "view == yangWorkbench.devices && viewItem == device"
+        },
+        {
+          "command": "yangWorkbench.deleteDevice",
+          "when": "view == yangWorkbench.devices && viewItem == device"
+        },
+        {
+          "command": "yangWorkbench.importYang",
+          "when": "view == yangWorkbench.schemas && viewItem =~ /^scope-/",
+          "group": "inline"
+        },
+        {
+          "command": "yangWorkbench.bindModelDir",
+          "when": "view == yangWorkbench.schemas && viewItem =~ /^scope-/",
+          "group": "inline@2"
+        },
+        {
+          "command": "yangWorkbench.setDeviceOverride",
+          "when": "view == yangWorkbench.schemas && viewItem == module-auto"
+        },
+        {
+          "command": "yangWorkbench.clearDeviceOverride",
+          "when": "view == yangWorkbench.schemas && viewItem == module-override"
+        },
+        {
+          "command": "yangWorkbench.viewYangSource",
+          "when": "view == yangWorkbench.schemas && viewItem =~ /^module/"
+        },
+        {
+          "command": "yangWorkbench.removeManualSource",
+          "when": "view == yangWorkbench.schemas && viewItem =~ /^module-(device|workspace|global|override)$/"
+        },
+        {
+          "command": "yangWorkbench.rescanModelDir",
+          "when": "view == yangWorkbench.schemas && viewItem == binding"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "YANG Workbench",
+      "properties": {
+        "yangWorkbench.modelSources": {
+          "type": "array",
+          "default": [],
+          "description": "Workspace-level manual YANG model source paths"
+        },
+        "yangWorkbench.rpcTimeoutMs": {
+          "type": "number",
+          "default": 30000,
+          "description": "RPC timeout in milliseconds"
+        },
+        "yangWorkbench.keepaliveIntervalSec": {
+          "type": "number",
+          "default": 0,
+          "description": "SSH 保活间隔（秒，0 表示禁用；开启可避免设备空闲超时断链）"
+        },
+        "yangWorkbench.keepaliveCountMax": {
+          "type": "number",
+          "default": 3,
+          "description": "连续多少次 SSH 保活无响应后判定连接失效"
+        },
+        "yangWorkbench.historyLimit": {
+          "type": "number",
+          "default": 200,
+          "description": "Maximum number of retained history entries"
+        },
+        "yangWorkbench.maxModelCacheMb": {
+          "type": "number",
+          "default": 200,
+          "description": "Maximum size of the model cache in MB"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@node-net/netconf": "0.1.3",
+    "@node-net/yang": "0.1.1",
+    "@yang-workbench/core": "workspace:*",
+    "@yang-workbench/transport-netconf": "workspace:*"
+  }
+}

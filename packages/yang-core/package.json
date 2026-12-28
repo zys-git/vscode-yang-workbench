@@ -1,0 +1,22 @@
+{
+  "name": "@yang-workbench/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/host.js",
+  "types": "./dist/host.d.ts",
+  "exports": {
+    ".": { "types": "./dist/host.d.ts", "default": "./dist/host.js" },
+    "./worker": { "types": "./dist/worker.d.ts", "default": "./dist/worker.js" },
+    "./protocol": { "types": "./dist/protocol.d.ts", "default": "./dist/protocol.js" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@node-net/yang": "0.1.1"
+  }
+}

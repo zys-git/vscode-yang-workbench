@@ -1,0 +1,10 @@
+services:
+  netopeer2:
+    build:
+      context: ./test/netopeer2
+    container_name: yang-workbench-netopeer2
+    ports:
+      - "830:830"
+    environment:
+      NETOPEER2_USER: admin
+      NETOPEER2_PASSWORD: admin

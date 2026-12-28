@@ -1,0 +1,29 @@
+{
+  "name": "yang-workbench-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "pnpm -r --workspace-concurrency=1 --filter './packages/*' build",
+    "build:core": "pnpm --filter @yang-workbench/core build",
+    "build:extension": "pnpm --filter ./packages/extension build",
+    "package:vsix": "pnpm build && node scripts/package-vsix.mjs",
+    "typecheck": "pnpm -r --workspace-concurrency=1 --filter './packages/*' typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "pnpm -r --filter ./packages/* clean"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/vscode": "^1.101.0",
+    "@vitest/ui": "^3.2.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.25.0",
+    "fflate": "^0.8.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.0"
+  }
+}
